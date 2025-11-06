@@ -1,0 +1,134 @@
+index.html
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Book Details Form - Assignment 11</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+<h1>Enter Book Details</h1>
+<form action="process.php" method="post">
+<label for="book_name">Book Name:</label>
+<input type="text" id="book_name" name="book_name" required><br><br>
+<label for="author_name">Author Name:</label>
+<input type="text" id="author_name" name="author_name" required><br><br>
+<label for="publisher_name">Publisher Name:</label>
+<input type="text" id="publisher_name" name="publisher_name" required><br><br>
+<label for="category">Category:</label>
+<select id="category" name="category" required>
+<option value="">Select Category</option>
+<option value="Fiction">Fiction</option>
+<option value="Non-Fiction">Non-Fiction</option>
+<option value="Science">Science</option>
+
+
+<option value="History">History</option>
+</select><br><br>
+<label for="synopsis">Synopsis:</label><br>
+<textarea id="synopsis" name="synopsis" rows="5" cols="50" required></textarea><br><br>
+<button type="submit">Submit</button>
+<button type="reset">Reset</button>
+</form>
+</div>
+</body>
+</html>
+
+
+
+style.css
+
+
+
+body {
+font-family: Arial, sans-serif;
+background-color: #f4f4f4;
+margin: 20px;
+}
+.container {
+max-width: 600px;
+margin: 0 auto;
+background: white;
+padding: 20px;
+border-radius: 8px;
+box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+h1 {
+color: #333;
+}
+label {
+display: block;
+margin-bottom: 5px;
+}
+input,select, textarea
+{ width: 100%;
+
+padding: 8px;
+margin-bottom: 10px;
+border: 1px solid #ccc;
+border-radius: 4px;
+}
+button {
+padding: 10px 20px;
+background-color: #007bff;
+color: white;
+border: none;
+border-radius: 4px;
+cursor: pointer;
+margin-right: 10px;
+}
+button:hover {
+background-color: #0056b3;
+}
+a {
+display: inline-block;
+margin-top: 20px;
+color: #007bff;
+text-decoration: none;
+}
+
+
+
+process.php
+
+
+
+<?php
+// Get POST data (bug-free: use isset)
+$book_name = isset($_POST['book_name']) ? htmlspecialchars($_POST['book_name']) : '';
+$author_name = isset($_POST['author_name']) ? htmlspecialchars($_POST['author_name']) : '';
+$publisher_name = isset($_POST['publisher_name']) ? htmlspecialchars($_POST['publisher_name']) : '';
+$category = isset($_POST['category']) ? htmlspecialchars($_POST['category']) : '';
+$synopsis = isset($_POST['synopsis']) ? htmlspecialchars($_POST['synopsis']) : '';
+?>
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Book Details Submitted</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+<h1>Submitted Book Details</h1>
+<p><strong>Book Name:</strong> <?php echo $book_name; ?></p>
+<p><strong>Author Name:</strong> <?php echo $author_name; ?></p>
+<p><strong>Publisher Name:</strong> <?php echo $publisher_name; ?></p>
+<p><strong>Category:</strong> <?php echo $category; ?></p>
+<p><strong>Synopsis:</strong> <?php echo nl2br($synopsis); ?></p>
+<a href="index.php">Go Back</a>
+</div>
+</body>
+</html>
+
+
+(Optional)
+.htaccess
+
+
+
+php_flag display_errors Off
+php_value error_reporting 0

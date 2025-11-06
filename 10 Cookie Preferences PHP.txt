@@ -1,0 +1,151 @@
+index.php
+
+
+
+<?php
+// Check for cookie and prefill preferences (bug-free: use isset)
+$color = isset($_COOKIE['text_color']) ? $_COOKIE['text_color'] : 'black';
+$font = isset($_COOKIE['text_font']) ? $_COOKIE['text_font'] : 'Arial';
+$size = isset($_COOKIE['text_size']) ? $_COOKIE['text_size'] : '16px';
+?>
+<!DOCTYPE html>
+<html>
+<head>
+<title>Text Formatter - PHP Assignment</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+<h1>Format Your Text</h1>
+<form action="result.php" method="post">
+<label for="text">Enter your text:</label><br>
+<textarea id="text" name="text" rows="5" cols="50" required></textarea><br><br>
+<label for="color">Choose color:</label>
+<select id="color" name="color">
+<option value="black" <?php if($color == 'black') echo 'selected'; ?>>Black</option>
+<option value="red" <?php if($color == 'red') echo 'selected'; ?>>Red</option>
+<option value="blue" <?php if($color == 'blue') echo 'selected'; ?>>Blue</option>
+
+
+<option value="green" <?php if($color == 'green') echo 'selected'; ?>>Green</option>
+</select><br><br>
+<label for="font">Choose font:</label>
+<select id="font" name="font">
+<option value="Arial" <?php if($font == 'Arial') echo 'selected'; ?>>Arial</option>
+<option value="Times New Roman" <?php if($font == 'Times New Roman') echo 'selected';
+
+?>>Times New Roman</option>
+
+<option value="Courier New" <?php if($font == 'Courier New') echo 'selected'; ?>>Courier
+
+New</option>
+
+</select><br><br>
+<label for="size">Choose size:</label>
+<select id="size" name="size">
+<option value="12px" <?php if($size == '12px') echo 'selected'; ?>>12px</option>
+<option value="16px" <?php if($size == '16px') echo 'selected'; ?>>16px</option>
+<option value="20px" <?php if($size == '20px') echo 'selected'; ?>>20px</option>
+</select><br><br>
+<label>Save preferences for next time?</label><br>
+<input type="radio" id="save_yes" name="save" value="yes">
+<label for="save_yes">Yes</label>
+<input type="radio" id="save_no" name="save" value="no" checked>
+<label for="save_no">No</label><br><br>
+<button type="submit">Format and Display</button>
+</form>
+</div>
+</body>
+</html>
+
+
+
+result.php
+
+
+
+<?php
+// Get POST data (bug-free: use isset to avoid undefined notices)
+$text = isset($_POST['text']) ? htmlspecialchars($_POST['text']) : '';
+$color = isset($_POST['color']) ? $_POST['color'] : 'black';
+
+$font = isset($_POST['font']) ? $_POST['font'] : 'Arial';
+$size = isset($_POST['size']) ? $_POST['size'] : '16px';
+$save = isset($_POST['save']) ? $_POST['save'] : 'no';
+// Set cookies if 'yes' (expires in 1 day = 86400 seconds)
+if ($save === 'yes') {
+setcookie('text_color', $color, time() + 86400, "/");
+setcookie('text_font', $font, time() + 86400, "/");
+setcookie('text_size', $size, time() + 86400, "/");
+}
+?>
+<!DOCTYPE html>
+<html>
+<head>
+<title>Formatted Text Result</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+<h1>Formatted Text</h1>
+<p style="color: <?php echo $color; ?>; font-family: <?php echo $font; ?>; font-size: <?php echo $size;
+?>;">
+<?php echo nl2br($text); ?> <!-- Preserve line breaks -->
+</p>
+<a href="index.php">Go Back</a>
+</div>
+</body>
+</html>
+
+
+
+style.css
+
+
+
+body {
+font-family: Arial, sans-serif;
+background-color: #f4f4f4;
+margin: 20px;
+}
+.container {
+max-width: 800px;
+
+margin: 0 auto;
+background: white;
+padding: 20px;
+border-radius: 8px;
+box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+h1 {
+color: #333;
+}
+textarea, select, button
+{ margin-bottom:
+10px; padding: 8px;
+}
+button {
+background-color: #007bff;
+color: white;
+border: none;
+cursor: pointer;
+}
+button:hover {
+background-color: #0056b3;
+}
+a {
+display: inline-block;
+margin-top: 20px;
+text-decoration: none;
+color: #007bff;
+}
+
+
+(Optional)
+.htaccess
+
+php_flag display_errors Off
+php_value error_reporting 0
+
+
+
