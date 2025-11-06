@@ -1,0 +1,56 @@
+index.html
+
+<html>
+<head>
+<title>
+My Frame
+</title>
+</head>
+<frameset rows="20%,*">
+<frame src="header.html">
+<frameset cols="30%,*">
+<frame src="heading.html" name="heading">
+<frame src="form.html" name="form">
+</frameset>
+</frameset>
+</html>
+
+
+
+header.html
+
+
+<html>
+<body>
+<h1>MY WEBSITE</h1>
+<H3 align="center">MY PROFILE</H3>
+</body>
+</html>
+
+
+heading.html
+
+
+<html>
+<body>
+<a href="#">Home</a><br>
+<a href="#">MyProfile</a>
+</body>
+</html>
+
+
+form.html
+
+
+<html>
+<body>
+<form action="">
+<label for="Name">Name:- </label>
+<input type="text" name="name">
+<br><br>
+<label for="contact">Contact:- </label>
+<input type="text" name="contact">
+</form>
+</body>
+</html>
+

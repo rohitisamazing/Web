@@ -1,0 +1,26 @@
+index.html
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="style.css">
+<title>Document</title>
+</head>
+<body>
+<h1>Rohit Jambhulkar</h1>
+<p>Hello! I'm a full stack web developer passionate about creating amazing websites.</p>
+</body>
+</html>
+
+
+style.css
+
+
+h1 {
+color: green; /* Heading text color */
+}
+p {
+font-size: 13px; /* Paragraph font size */
+color: blue; /* Paragraph text color */
+}

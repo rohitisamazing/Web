@@ -1,0 +1,155 @@
+index.html
+
+
+
+<!DOCTYPE html>
+<html ng-app="studentsApp">
+<head>
+<title>Students Record App - AngularJS</title>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body ng-controller="StudentsController">
+<div class="container">
+<h1>Students Record Management</h1>
+
+<!-- Add Student Form -->
+<div class="form-section">
+<h2>Add New Student</h2>
+<form ng-submit="addStudent()">
+<input type="text" ng-model="newStudent.name" placeholder="Name" required>
+<input type="number" ng-model="newStudent.age" placeholder="Age" required min="1">
+Name: Rohit Jambhulkar Roll No: 52022
+
+<input type="text" ng-model="newStudent.grade" placeholder="Grade" required>
+<button type="submit">Add Student</button>
+</form>
+</div>
+
+<!-- Students Table -->
+<div class="table-section">
+<h2>Students List</h2>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Age</th>
+<th>Grade</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr ng-repeat="student in students">
+<td>{{ student.name }}</td>
+<td>{{ student.age }}</td>
+<td>{{ student.grade }}</td>
+<td>
+<button ng-click="deleteStudent(student)">Delete</button>
+</td>
+
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
+
+
+style.css
+
+
+body {
+font-family: Arial, sans-serif;
+margin: 20px;
+background-color: #f4f4f4;
+}
+.container {
+max-width: 800px;
+margin: 0 auto;
+background: white;
+padding: 20px;
+border-radius: 8px;
+box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+h1, h2 {
+color: #333;
+}
+.form-section {
+margin-bottom: 30px;
+padding: 15px;
+
+border: 1px solid #ddd;
+border-radius: 5px;
+}
+input {
+margin-right: 10px;
+padding: 8px;
+border: 1px solid #ccc;
+border-radius: 4px;
+}
+button {
+padding: 8px 15px;
+background-color: #007bff;
+color: white;
+border: none;
+border-radius: 4px;
+cursor: pointer;
+}
+button:hover {
+background-color: #0056b3;
+}
+table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 10px;
+}
+th, td {
+padding: 10px;
+text-align: left;
+border-bottom: 1px solid #ddd;
+}
+th {
+background-color: #f8f9fa;
+font-weight: bold;
+}
+
+.table-section
+{ padding: 15px;
+border: 1px solid #ddd;
+border-radius: 5px;
+}
+
+
+
+app.js
+
+
+
+// Define the AngularJS app module
+var app = angular.module('studentsApp', []);
+// Controller for students data and functions
+app.controller('StudentsController', function($scope) {
+// Initial students data
+$scope.students = [
+{ name: 'John Doe', age: 20, grade: 'A' }, { name: 'Jane Smith', age: 19, grade: 'B' }, { name: 'Bob Johnson', age: 21, grade: 'A+' }
+];
+// New student object for form
+$scope.newStudent = { name: '', age: '', grade: '' };
+// Add student function
+$scope.addStudent = function() {
+if ($scope.newStudent.name && $scope.newStudent.age && $scope.newStudent.grade) {
+$scope.students.push(angular.copy($scope.newStudent));
+$scope.newStudent = { name: '', age: '', grade: '' }; // Reset form
+}
+};
+// Delete student function
+$scope.deleteStudent = function(student) {
+var index = $scope.students.indexOf(student);
+if (index > -1) {
+$scope.students.splice(index, 1);
+}
+};
+});

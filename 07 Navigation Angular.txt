@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" ng-app="navApp">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Angular (directives only) - Highlight Navigation</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial; padding: 2rem; }
+    .nav { display: flex; gap: 0.5rem; list-style: none; padding: 0; margin: 0 0 1.5rem 0; }
+    .nav-item {
+      display: inline-block;
+    }
+    .nav-link {
+      display: inline-block;
+      padding: 0.6rem 0.9rem;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #333;
+      border: 1px solid transparent;
+      transition: background .15s, color .15s, box-shadow .15s;
+      cursor: pointer;
+      user-select: none;
+    }
+    .nav-link:hover {
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    /* active style */
+    .nav-link.active {
+      background: linear-gradient(180deg,#0ea5a4, #02827a);
+      color: #fff;
+      border-color: rgba(0,0,0,0.06);
+      box-shadow: 0 4px 10px rgba(2,130,122,0.18);
+    }
+
+    /* small helper for content area */
+    .content {
+      border: 1px dashed #ddd;
+      padding: 1rem;
+      border-radius: 6px;
+      min-height: 6rem;
+    }
+
+    /* small responsive */
+    @media (max-width: 480px) {
+      .nav { flex-direction: column; }
+    }
+  </style>
+</head>
+<body ng-controller="NavCtrl as vm">
+
+  <h1>Simple Navigation (Angular directives only)</h1>
+
+  <ul class="nav" role="tablist">
+    <!-- ng-repeat renders items; ng-click sets selected; ng-class toggles the 'active' class -->
+    <li class="nav-item" ng-repeat="item in vm.menu">
+      <a href="" class="nav-link"
+         ng-click="vm.select(item)"
+         ng-class="{active: vm.isSelected(item)}"
+         role="tab"
+         aria-selected="{{ vm.isSelected(item) ? 'true' : 'false' }}"
+         tabindex="0"
+         ng-keypress="vm.handleKeypress($event, item)">
+        {{ item.label }}
+      </a>
+    </li>
+  </ul>
+
+  <div class="content" role="tabpanel" aria-live="polite">
+    <h2>{{ vm.selected.label }}</h2>
+    <p>{{ vm.selected.description }}</p>
+  </div>
+
+  <!-- AngularJS from CDN (only to make this run as a single file) -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <script>
+    (function () {
+      angular.module('navApp', [])
+        .controller('NavCtrl', function ($scope) {
+          var vm = this;
+
+          // simple menu data
+          vm.menu = [
+            { id: 'home',   label: 'Home',    description: 'Welcome to Home — overview and summary.' },
+            { id: 'about',  label: 'About',   description: 'About us — mission and details.' },
+            { id: 'services', label: 'Services', description: 'Services we provide and how we help.' },
+            { id: 'contact', label: 'Contact', description: 'Get in touch via email or phone.' },
+            { id: 'help',   label: 'Help',    description: 'Help center and FAQs.' }
+          ];
+
+          // default selected
+          vm.selected = vm.menu[0];
+
+          vm.select = function (item) {
+            vm.selected = item;
+          };
+
+          vm.isSelected = function (item) {
+            return vm.selected && vm.selected.id === item.id;
+          };
+
+          // small keyboard support: Enter or Space activates selection
+          vm.handleKeypress = function (evt, item) {
+            var key = evt.which || evt.keyCode;
+            if (key === 13 || key === 32) { // Enter or Space
+              // prevent page scroll on Space
+              evt.preventDefault();
+              vm.select(item);
+              // since we're not in Angular's digest via DOM event, ensure scope applied
+              if (!$scope.$$phase) $scope.$apply();
+            }
+          };
+        });
+    })();
+  </script>
+</body>
+</html>

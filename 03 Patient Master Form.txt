@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Master Form</title>
+    <style>
+        body { font-family: Arial; width: 40%; margin: auto; }
+        input, textarea { width: 100%; margin-bottom: 10px; padding: 7px; }
+        label { font-weight: bold; }
+        .error { color: red; }
+    </style>
+</head>
+
+<body>
+    <h2>Patient Master Form</h2>
+
+    <form id="patientForm" onsubmit="return validateForm();">
+
+        <label>Patient ID:</label>
+        <input type="text" id="patientID">
+
+        <label>Patient Name:</label>
+        <input type="text" id="patientName">
+
+        <label>Address:</label>
+        <textarea id="address"></textarea>
+
+        <label>City:</label>
+        <input type="text" id="city">
+
+        <label>Contact Number:</label>
+        <input type="text" id="contact">
+
+        <label>Date of Birth:</label>
+        <input type="date" id="dob">
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <p class="error" id="errorMsg"></p>
+
+    <script>
+        function validateForm() {
+            let id = document.getElementById("patientID").value.trim();
+            let name = document.getElementById("patientName").value.trim();
+            let address = document.getElementById("address").value.trim();
+            let city = document.getElementById("city").value.trim();
+            let contact = document.getElementById("contact").value.trim();
+            let dob = document.getElementById("dob").value;
+
+            let error = "";
+
+            // ✅ Patient ID - numeric + required
+            if (!id.match(/^[0-9]+$/)) {
+                error += "Patient ID must be numeric.\n";
+            }
+
+            // ✅ Patient Name - alphabet only
+            if (!name.match(/^[A-Za-z ]+$/)) {
+                error += "Patient Name must contain only alphabets.\n";
+            }
+
+            // ✅ Address - required
+            if (address == "") {
+                error += "Address is required.\n";
+            }
+
+            // ✅ City - alphabets
+            if (!city.match(/^[A-Za-z ]+$/)) {
+                error += "City must contain only alphabets.\n";
+            }
+
+            // ✅ Contact - 10 digits
+            if (!contact.match(/^[0-9]{10}$/)) {
+                error += "Contact Number must be 10 digits.\n";
+            }
+
+            // ✅ DOB - cannot be future
+            let today = new Date();
+            let birthDate = new Date(dob);
+
+            if (dob == "") {
+                error += "Date of Birth is required.\n";
+            } else if (birthDate > today) {
+                error += "Date of Birth cannot be in the future.\n";
+            }
+
+            if (error != "") {
+                document.getElementById("errorMsg").innerText = error;
+                return false; // prevent form submission
+            }
+
+            alert("Form Submitted Successfully!");
+            return true;
+        }
+    </script>
+
+</body>
+</html>

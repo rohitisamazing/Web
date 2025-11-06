@@ -1,0 +1,100 @@
+index.html
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Get Textbox Value - jQuery Assignment 9</title>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+<h1>Get Textbox Value Using jQuery</h1>
+
+<!-- Textbox and Button -->
+<label for="myTextbox">Enter something:</label>
+<input type="text" id="myTextbox" placeholder="Type here...">
+<button id="getValueBtn">Get Value</button>
+
+<!-- Optional: Display area for value (instead of alert) -->
+
+
+<p id="displayValue"></p>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
+
+
+
+style.css
+
+
+
+body {
+font-family: Arial, sans-serif;
+margin: 20px;
+background-color: #f4f4f4;
+
+style.css file
+
+}
+.container {
+max-width: 600px;
+margin: 0 auto;
+background: white;
+padding: 20px;
+border-radius: 8px;
+box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+h1 {
+color: #333;
+}
+label {
+display: block;
+margin-bottom: 10px;
+}
+input {
+padding: 10px;
+width: 300px;
+margin-bottom: 10px;
+border: 1px solid #ccc;
+
+border-radius: 4px;
+}
+button {
+padding: 10px 20px;
+background-color: #007bff;
+color: white;
+border: none;
+border-radius: 4px;
+cursor: pointer;
+}
+button:hover {
+background-color: #0056b3;
+}
+p {
+font-weight: bold;
+color: #333;
+}
+
+
+
+app.js
+
+
+
+$(document).ready(function() {
+// Click event on button
+$('#getValueBtn').click(function() {
+// Get textbox value using jQuery .val()
+var textboxValue = $('#myTextbox').val();
+// Display in alert (simple popup)
+//alert('Textbox Value: ' + textboxValue);
+// Optional: Display on page instead of alert
+$('#displayValue').text('Textbox Value: ' + textboxValue);
+});
+});

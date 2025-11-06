@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Web Page</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+rel="stylesheet">
+<style>
+body {
+font-family: Arial, sans-serif;
+}
+.hero {
+background: #007bff;
+color: white;
+padding: 80px 20px;
+text-align: center;
+}
+.feature-box {
+background: #f8f9fa;
+padding: 20px;
+border-radius: 8px;
+box-shadow: 0 0 5px rgba(0,0,0,0.1);
+text-align: center;
+}
+footer {
+background: #343a40;
+color: white;
+padding: 15px 0;
+text-align: center;
+margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<div class="container">
+<a class="navbar-brand" href="#">My Website</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+data-bs-target="#navbarNav">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarNav">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#">Services</a></li>
+<li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<div class="hero">
+<h1>Welcome to My Responsive Website</h1>
+<p>This page is built using HTML, CSS, and Bootstrap.</p>
+<a href="#" class="btn btn-light mt-3">Get Started</a>
+</div>
+<div class="container my-5">
+<div class="row g-4">
+<div class="col-sm-6 col-md-4">
+<div class="feature-box">
+<h4>Feature 1</h4>
+<p>Responsive design that works on all devices.</p>
+</div>
+</div>
+<div class="col-sm-6 col-md-4">
+<div class="feature-box">
+<h4>Feature 2</h4>
+<p>Built with Bootstrap’s powerful grid system.</p>
+</div>
+</div>
+<div class="col-sm-6 col-md-4">
+<div class="feature-box">
+<h4>Feature 3</h4>
+<p>Easy to customize with simple CSS and HTML.</p>
+</div>
+</div>
+</div>
+</div>
+<footer>
+<p>&copy; 2025 My Website | All Rights Reserved</p>
+</footer>
+
+<script
+src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
